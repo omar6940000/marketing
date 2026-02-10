@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا — بيكسل برو | حلول تسويق رقمي متكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy-900: #0a1628;
+            --navy-800: #0f1f3d;
+            --navy-700: #152a4a;
+            --navy-600: #1b3a5c;
+            --blue-500: #2563eb;
+            --blue-400: #3b82f6;
+            --blue-300: #60a5fa;
+            --blue-200: #93c5fd;
+            --accent: #06b6d4;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --text-dark: #1e293b;
+            --text-body: #334155;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            color: var(--text-body);
+            background: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--navy-800);
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            border-radius: 2px;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-weight: 400;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.5);
+        }
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--navy-800);
+            border: 2px solid var(--gray-300);
+        }
+        .btn-outline-dark:hover {
+            background: var(--navy-800);
+            color: var(--white);
+            border-color: var(--navy-800);
+        }
+        .btn-cta {
+            background: var(--white);
+            color: var(--navy-800);
+            font-size: 1.1rem;
+            padding: 16px 44px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .btn svg { width: 20px; height: 20px; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; right: 0; left: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        .logo svg { width: 40px; height: 40px; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blue-400);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--white); }
+        .nav-links a.active::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-400)) !important;
+            color: var(--white) !important;
+            padding: 8px 24px !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { box-shadow: 0 4px 20px rgba(37,99,235,0.4); }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-toggle svg { width: 28px; height: 28px; color: var(--white); }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: rgba(10, 22, 40, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .mobile-menu a:hover { color: var(--blue-400); }
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .mobile-close svg { width: 32px; height: 32px; color: var(--white); }
+
+        /* ===== SERVICES HERO ===== */
+        .services-hero {
+            position: relative;
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--navy-900);
+        }
+        .services-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .services-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0a1628 0%, #0f2847 30%, #1b3a5c 60%, #0a1628 100%);
+        }
+        .services-hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+        }
+        .services-hero-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .sh-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+        }
+        .sh-shape-1 {
+            width: 450px; height: 450px;
+            background: var(--blue-400);
+            top: -120px; right: -80px;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+        .sh-shape-2 {
+            width: 300px; height: 300px;
+            background: var(--accent);
+            bottom: -80px; left: -60px;
+            animation: floatShape 15s ease-in-out infinite reverse;
+        }
+        .sh-shape-3 {
+            width: 180px; height: 180px;
+            background: var(--blue-300);
+            top: 35%; left: 60%;
+            animation: floatShape 12s ease-in-out infinite 3s;
+        }
+        /* Slim decorative SVG lines */
+        .hero-deco-line {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.07;
+        }
+        .hero-deco-line-1 {
+            top: 20%;
+            left: 5%;
+            animation: pulseRing 4s ease-in-out infinite;
+        }
+        .hero-deco-line-2 {
+            bottom: 25%;
+            right: 8%;
+            animation: pulseRing 4s ease-in-out infinite 2s;
+        }
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.07; }
+            50% { transform: scale(1.1); opacity: 0.12; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 750px;
+            padding: 120px 24px 80px;
+        }
+        .services-hero-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: slideUp 0.6s 0.1s forwards;
+        }
+        .services-hero-breadcrumb a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .services-hero-breadcrumb a:hover { color: var(--blue-400); }
+        .services-hero-breadcrumb svg { width: 16px; height: 16px; }
+        .services-hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.4;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 0.6s 0.3s forwards;
+        }
+        .services-hero-content h1 span {
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .services-hero-content p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: rgba(255,255,255,0.65);
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: slideUp 0.6s 0.5s forwards;
+        }
+        /* Rotating text in hero */
+        .hero-rotator {
+            display: inline-block;
+            min-width: 200px;
+            position: relative;
+        }
+        .hero-rotator-word {
+            display: inline-block;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+        .hero-rotator-word.fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .hero-rotator-word.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .services-hero-line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            border-radius: 2px;
+            margin: 28px auto 0;
+            opacity: 0;
+            animation: slideUp 0.6s 0.7s forwards;
+        }
+        /* Hero mini stats */
+        .hero-mini-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 36px;
+            opacity: 0;
+            animation: slideUp 0.6s 0.9s forwards;
+        }
+        .hero-mini-stat {
+            text-align: center;
+        }
+        .hero-mini-stat .num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-mini-stat .label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2px;
+        }
+
+        /* ===== SERVICES OVERVIEW ===== */
+        .services-overview {
+            background: var(--white);
+            padding: 80px 0;
+        }
+        .overview-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .overview-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--blue-500);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .overview-badge svg { width: 16px; height: 16px; }
+        .overview-content h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 800;
+            color: var(--navy-800);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .overview-content h2 span {
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .overview-content p {
+            font-size: 1.05rem;
+            color: var(--gray-500);
+            line-height: 2;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES GRID ===== */
+        .services-grid-section { background: var(--gray-50); }
+        .s-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .s-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .s-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: right;
+        }
+        .s-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+        .s-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+        .s-card:hover::before { transform: scaleX(1); }
+        .s-card:hover::after { opacity: 1; }
+        .s-card > * { position: relative; z-index: 1; }
+        .s-card-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .s-card-icon svg { width: 28px; height: 28px; color: var(--white); }
+        .s-card:hover .s-card-icon { background: rgba(255,255,255,0.15); }
+        .s-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        .s-card:hover h3 { color: var(--white); }
+        .s-card p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+        .s-card:hover p { color: rgba(255,255,255,0.7); }
+        .s-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--blue-500);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .s-card-link svg { width: 18px; height: 18px; transition: var(--transition); }
+        .s-card:hover .s-card-link { color: var(--blue-300); }
+        .s-card:hover .s-card-link svg { transform: translateX(-4px); }
+
+        /* ===== DETAILED SERVICES ===== */
+        .service-detail-section { background: var(--white); }
+        .service-detail-section:nth-child(even) { background: var(--gray-50); }
+        .detail-block {
+            padding: 80px 0;
+        }
+        .detail-block + .detail-block {
+            border-top: 1px solid var(--gray-200);
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .detail-grid-reverse { direction: ltr; }
+        .detail-grid-reverse > * { direction: rtl; }
+        .detail-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: var(--blue-500);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .detail-badge svg { width: 14px; height: 14px; }
+        .detail-content h3 {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 800;
+            color: var(--navy-800);
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .detail-content h3::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            border-radius: 2px;
+        }
+        .detail-content > p {
+            font-size: 1rem;
+            color: var(--gray-500);
+            line-height: 2;
+            margin-top: 20px;
+            margin-bottom: 24px;
+        }
+        .detail-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .detail-benefit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+        .detail-benefit svg {
+            width: 20px; height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Detail visual card */
+        .detail-visual-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        .detail-block:nth-child(even) .detail-visual-card {
+            background: var(--white);
+        }
+        .detail-visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+        }
+        .detail-visual-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .detail-visual-header-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-visual-header-icon svg { width: 22px; height: 22px; color: var(--white); }
+        .detail-visual-header h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy-800);
+        }
+        .detail-steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .detail-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        .detail-block:nth-child(even) .detail-step-item {
+            background: var(--gray-50);
+        }
+        .detail-step-item:hover {
+            transform: translateX(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+        .detail-step-num {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .detail-step-text {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+            padding-top: 4px;
+        }
+        .detail-step-text strong {
+            color: var(--navy-800);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process-section { background: var(--gray-50); }
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+        .process-flow::before {
+            content: '';
+            position: absolute;
+            top: 48px;
+            right: 10%;
+            left: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            opacity: 0.15;
+        }
+        .process-item {
+            text-align: center;
+            position: relative;
+        }
+        .process-num {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0 auto 16px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+        }
+        .process-icon-box {
+            width: 72px; height: 72px;
+            background: var(--white);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+        .process-item:hover .process-icon-box {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .process-icon-box svg { width: 32px; height: 32px; color: var(--blue-500); }
+        .process-item h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 6px;
+        }
+        .process-item p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            max-width: 160px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== WHY OUR SERVICES ===== */
+        .why-services { background: var(--white); }
+        .ws-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .ws-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+        .ws-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        .ws-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .ws-card:hover::before { transform: scaleX(1); }
+        .ws-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(6,182,212,0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            transition: var(--transition);
+        }
+        .ws-card:hover .ws-icon {
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+        }
+        .ws-icon svg {
+            width: 32px; height: 32px;
+            color: var(--blue-500);
+            transition: var(--transition);
+        }
+        .ws-card:hover .ws-icon svg { color: var(--white); }
+        .ws-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 12px;
+        }
+        .ws-card p {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 50%, var(--navy-900) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(37,99,235,0.2), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(6,182,212,0.15), transparent 50%);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        .cta-content h2 {
+            font-size: clamp(1.75rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .cta-content p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy-900);
+            color: rgba(255,255,255,0.7);
+            padding-top: 60px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-about .logo { margin-bottom: 16px; }
+        .footer-about p {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.5);
+        }
+        .footer h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--blue-400); padding-right: 6px; }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--blue-500);
+            border-color: var(--blue-500);
+            transform: translateY(-3px);
+        }
+        .social-links svg { width: 20px; height: 20px; color: rgba(255,255,255,0.7); }
+        .social-links a:hover svg { color: var(--white); }
+        .footer-bottom {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .s-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-flow { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+            .process-flow::before { display: none; }
+            .detail-grid { gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .section-padding { padding: 70px 0; }
+            .s-grid { grid-template-columns: 1fr; }
+            .detail-grid,
+            .detail-grid-reverse {
+                grid-template-columns: 1fr;
+                direction: rtl;
+            }
+            .detail-visual { order: 2; }
+            .detail-content { order: 1; }
+            .process-flow { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .footer-about .logo { justify-content: center; }
+            .services-hero { min-height: 55vh; }
+            .hero-mini-stats { gap: 24px; }
+            .detail-block { padding: 60px 0; }
+        }
+        @media (max-width: 480px) {
+            .services-hero-content h1 { font-size: 1.6rem; }
+            .process-flow { grid-template-columns: 1fr; }
+            .hero-mini-stats { flex-direction: column; gap: 16px; }
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--navy-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .page-loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-spinner {
+            width: 48px; height: 48px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--blue-400);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="url(#logoGrad)"/>
+                <path d="M12 14h6v6h-6zM22 14h6v6h-6zM12 22h6v6h-6zM22 22h6v2a4 4 0 01-4 4h-2v-6z" fill="white" opacity="0.9"/>
+                <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+            </svg>
+            بيكسل برو
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="services.html" class="active">خدماتنا</a></li>
+            <li><a href="why-us.html">لماذا نحن؟</a></li>
+            <li><a href="pricing.html">الباقات</a></li>
+            <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="toggleMobile()">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMobile()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html" onclick="toggleMobile()">الرئيسية</a>
+    <a href="about.html" onclick="toggleMobile()">من نحن</a>
+    <a href="services.html" onclick="toggleMobile()">خدماتنا</a>
+    <a href="why-us.html" onclick="toggleMobile()">لماذا نحن؟</a>
+    <a href="pricing.html" onclick="toggleMobile()">الباقات</a>
+    <a href="contact.html" onclick="toggleMobile()">تواصل معنا</a>
+</div>
+
+<!-- ===== 1. HERO SECTION ===== -->
+<section class="services-hero" id="services-hero">
+    <div class="services-hero-bg">
+        <div class="services-hero-gradient"></div>
+        <div class="services-hero-grid"></div>
+        <div class="services-hero-shapes">
+            <div class="sh-shape sh-shape-1"></div>
+            <div class="sh-shape sh-shape-2"></div>
+            <div class="sh-shape sh-shape-3"></div>
+        </div>
+        <div class="hero-deco-line hero-deco-line-1">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="rgba(37,99,235,0.3)" stroke-width="1.5">
+                <polygon points="60,10 110,90 10,90"/>
+            </svg>
+        </div>
+        <div class="hero-deco-line hero-deco-line-2">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="rgba(6,182,212,0.3)" stroke-width="1.5">
+                <rect x="15" y="15" width="70" height="70" rx="8" transform="rotate(15 50 50)"/>
+            </svg>
+        </div>
+    </div>
+    <div class="services-hero-content" id="heroApp">
+        <div class="services-hero-breadcrumb">
+            <a href="index.html">الرئيسية</a>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>خدماتنا</span>
+        </div>
+        <h1>حلول <span>تسويق رقمي</span> متكاملة<br>تنمّي أعمالك وتحقق <span class="hero-rotator"><span class="hero-rotator-word" :class="rotatorClass">{{ currentWord }}</span></span></h1>
+        <p>نقدّم باقة شاملة من الخدمات التسويقية المبنية على التحليل والبيانات الحقيقية لنساعدك على النمو وتحقيق نتائج ملموسة وقابلة للقياس</p>
+        <div class="services-hero-line"></div>
+        <div class="hero-mini-stats">
+            <div class="hero-mini-stat">
+                <div class="num">+٦</div>
+                <div class="label">خدمات متكاملة</div>
+            </div>
+            <div class="hero-mini-stat">
+                <div class="num">+٨٥٠</div>
+                <div class="label">حملة ناجحة</div>
+            </div>
+            <div class="hero-mini-stat">
+                <div class="num">٩٨%</div>
+                <div class="label">رضا العملاء</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 2. SERVICES OVERVIEW ===== -->
+<section class="services-overview" id="overview">
+    <div class="container">
+        <div class="overview-content" data-aos="fade-up">
+            <div class="overview-badge">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                لماذا نحن مختلفون
+            </div>
+            <h2>نقدّم حلولاً مبنية على <span>التحليل والتنفيذ</span> ونتائج قابلة للقياس</h2>
+            <p>لا نعتمد على التخمين أو الوعود الفارغة. كل خدمة نقدمها مصممة بعناية لتحقيق عائد حقيقي على استثمارك التسويقي، مع تقارير واضحة ومتابعة مستمرة لضمان تحقيق أهدافك.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 3. SERVICES GRID ===== -->
+<section class="services-grid-section section-padding" id="services-grid">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>خدماتنا المتكاملة</h2>
+            <p>ست خدمات أساسية تغطي جميع احتياجاتك التسويقية من التخطيط إلى التنفيذ والقياس</p>
+        </div>
+        <div class="s-grid">
+            <!-- Card 1 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38a1.125 1.125 0 01-1.518-.407L7.4 18.18m2.94-2.34A9.769 9.769 0 0112 15.75c1.887 0 3.668.397 5.29 1.107l.663.383c.524.301.71.96.463 1.511l-.39.695a1.125 1.125 0 01-1.518.407l-.657-.38c-.198-.114-.428-.174-.663-.174H12"/></svg>
+                </div>
+                <h3>إدارة الإعلانات المدفوعة</h3>
+                <p>نُدير حملاتك على فيسبوك وانستغرام وجوجل وسناب شات بأعلى كفاءة لتحقيق أقصى عائد بأقل تكلفة</p>
+                <a href="#detail-ads" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <!-- Card 2 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+                </div>
+                <h3>إدارة وسائل التواصل الاجتماعي</h3>
+                <p>نبني حضوراً رقمياً قوياً لعلامتك التجارية بمحتوى إبداعي وتفاعل مستمر يزيد من ولاء جمهورك</p>
+                <a href="#detail-social" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <!-- Card 3 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+                </div>
+                <h3>بناء الهوية البصرية</h3>
+                <p>نصمّم هوية بصرية متكاملة تعكس قيم علامتك وتميّزها عن المنافسين بأسلوب عصري واحترافي</p>
+                <a href="#detail-branding" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <!-- Card 4 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                </div>
+                <h3>صناعة المحتوى الإبداعي</h3>
+                <p>نكتب ونصمّم محتوى مؤثر وجذاب يلفت الانتباه ويبني علاقة ثقة قوية مع جمهورك المستهدف</p>
+                <a href="#detail-content" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <!-- Card 5 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z"/></svg>
+                </div>
+                <h3>إعداد صفحات الهبوط</h3>
+                <p>نصمّم صفحات هبوط احترافية محسّنة للتحويل تحوّل زوار حملاتك الإعلانية إلى عملاء فعليين</p>
+                <a href="#detail-landing" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <!-- Card 6 -->
+            <div class="s-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="s-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+                </div>
+                <h3>تحليل الأداء والتقارير</h3>
+                <p>نقدّم تقارير تحليلية مفصّلة بأرقام حقيقية تساعدك على فهم أداء حملاتك واتخاذ قرارات ذكية</p>
+                <a href="#detail-analytics" class="s-card-link">
+                    اكتشف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 4. DETAILED SERVICES ===== -->
+<section class="service-detail-section" id="services-details">
+    <!-- Detail 1: Paid Ads -->
+    <div class="detail-block" id="detail-ads">
+        <div class="container">
+            <div class="detail-grid" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09"/></svg>
+                        الخدمة الأولى
+                    </div>
+                    <h3>إدارة الإعلانات المدفوعة</h3>
+                    <p>نُدير حملاتك الإعلانية على جميع المنصات الرئيسية بما فيها فيسبوك وانستغرام وجوجل وسناب شات وتيك توك. نستخدم استراتيجيات استهداف متقدمة مبنية على تحليل عميق لجمهورك المستهدف لتحقيق أعلى عائد ممكن على استثمارك الإعلاني.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            استهداف دقيق للجمهور المثالي بأقل تكلفة للنقرة
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تحسين مستمر للحملات لزيادة العائد على الاستثمار
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تقارير أداء أسبوعية مع توصيات للتحسين
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>تدقيق الحساب الإعلاني</strong>مراجعة شاملة للحملات السابقة وتحديد فرص التحسين</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>بناء استراتيجية الاستهداف</strong>تحديد الجمهور المثالي وبناء شرائح استهداف دقيقة</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>تصميم الإعلانات وإطلاقها</strong>إنشاء محتوى إعلاني جذاب وإطلاق الحملات</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>التحسين المستمر والتقارير</strong>مراقبة الأداء وتحسين النتائج بشكل يومي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail 2: Social Media -->
+    <div class="detail-block" id="detail-social">
+        <div class="container">
+            <div class="detail-grid detail-grid-reverse" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12"/></svg>
+                        الخدمة الثانية
+                    </div>
+                    <h3>إدارة وسائل التواصل الاجتماعي</h3>
+                    <p>نبني حضوراً رقمياً قوياً ومستداماً لعلامتك التجارية عبر جميع منصات التواصل الاجتماعي. نخطط وننشئ ونجدول المحتوى، ونتفاعل مع جمهورك بطريقة تبني مجتمعاً وفياً حول علامتك التجارية.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            خطة محتوى شهرية شاملة ومتنوعة
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تفاعل يومي مع المتابعين وبناء علاقات حقيقية
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            زيادة عضوية في المتابعين والتفاعل
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>تدقيق الحسابات الحالية</strong>تحليل شامل لأداء حساباتك وتحديد نقاط القوة والضعف</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>بناء خطة المحتوى</strong>إعداد تقويم محتوى شهري متنوع ومتوافق مع أهدافك</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>النشر والتفاعل</strong>نشر المحتوى والتفاعل مع الجمهور بشكل يومي</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>التحليل والتطوير</strong>تحليل الأداء الشهري وتطوير الاستراتيجية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail 3: Branding -->
+    <div class="detail-block" id="detail-branding">
+        <div class="container">
+            <div class="detail-grid" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245"/></svg>
+                        الخدمة الثالثة
+                    </div>
+                    <h3>بناء الهوية البصرية</h3>
+                    <p>نصمّم هوية بصرية متكاملة ومتناسقة تعكس شخصية علامتك التجارية وقيمها. من الشعار والألوان إلى الخطوط وأنماط التصميم، نبني لك هوية تترك انطباعاً قوياً ومميزاً لدى عملائك.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            شعار احترافي يعكس هوية علامتك التجارية
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            دليل هوية شامل يضمن تناسق جميع المواد
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تصميمات متعددة للمطبوعات والرقميات
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128z"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>دراسة العلامة التجارية</strong>فهم رؤيتك وقيمك وجمهورك المستهدف بعمق</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>تطوير المفاهيم</strong>تقديم عدة مفاهيم تصميمية إبداعية للاختيار</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>التصميم والتنقيح</strong>تطوير التصميم المختار وإجراء التعديلات المطلوبة</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>التسليم النهائي</strong>تسليم جميع الملفات مع دليل استخدام الهوية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail 4: Content Creation -->
+    <div class="detail-block" id="detail-content">
+        <div class="container">
+            <div class="detail-grid detail-grid-reverse" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07"/></svg>
+                        الخدمة الرابعة
+                    </div>
+                    <h3>صناعة المحتوى الإبداعي</h3>
+                    <p>نصنع محتوى متنوعاً وجذاباً يتحدث بلغة جمهورك ويلامس احتياجاتهم. من الكتابة التسويقية والتصميم البصري إلى إنتاج الفيديو القصير، نقدّم لك محتوى يحقق التفاعل ويبني الثقة ويدفع للشراء.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            محتوى متوافق مع محركات البحث (SEO)
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تصميمات بصرية احترافية تلفت الانتباه
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            نصوص تسويقية مقنعة بالعربية والإنجليزية
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>البحث والتخطيط</strong>دراسة الجمهور وتحديد المواضيع والأنماط الأنسب</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>الكتابة والتصميم</strong>إنتاج المحتوى النصي والبصري بجودة عالية</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>المراجعة والتنقيح</strong>مراجعة المحتوى وتعديله حسب ملاحظاتك</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>النشر والمتابعة</strong>نشر المحتوى وقياس تأثيره وتفاعل الجمهور</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail 5: Landing Pages -->
+    <div class="detail-block" id="detail-landing">
+        <div class="container">
+            <div class="detail-grid" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9"/></svg>
+                        الخدمة الخامسة
+                    </div>
+                    <h3>إعداد صفحات الهبوط</h3>
+                    <p>نصمّم ونطوّر صفحات هبوط احترافية مُحسّنة للتحويل تعمل كامتداد طبيعي لحملاتك الإعلانية. كل صفحة مصممة بعناية لتحويل الزائر إلى عميل محتمل من خلال تجربة مستخدم سلسة ورسائل واضحة ومقنعة.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تصميم محسّن لزيادة معدل التحويل
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            سرعة تحميل عالية وتجربة سلسة على الجوال
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تتبع دقيق للأداء وربط مع أدوات التحليل
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>تحليل الهدف والجمهور</strong>فهم هدف الصفحة وتحديد رسالة التحويل المناسبة</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>التصميم والتخطيط</strong>تصميم واجهة جذابة مع تجربة مستخدم سلسة</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>التطوير والبرمجة</strong>بناء الصفحة بتقنيات حديثة وسريعة التحميل</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>الاختبار والإطلاق</strong>اختبار A/B وتحسين الأداء قبل الإطلاق النهائي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail 6: Analytics -->
+    <div class="detail-block" id="detail-analytics">
+        <div class="container">
+            <div class="detail-grid detail-grid-reverse" data-aos="fade-up">
+                <div class="detail-content">
+                    <div class="detail-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5"/></svg>
+                        الخدمة السادسة
+                    </div>
+                    <h3>تحليل الأداء والتقارير</h3>
+                    <p>نقدّم خدمة تحليل شاملة تمنحك رؤية واضحة عن أداء جميع أنشطتك التسويقية. نستخدم أدوات تحليل متقدمة لاستخلاص رؤى استراتيجية تساعدك على اتخاذ قرارات مبنية على بيانات حقيقية وليس مجرد تخمينات.</p>
+                    <div class="detail-benefits">
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            لوحة تحكم مباشرة لمتابعة الأداء لحظياً
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تقارير شهرية مفصّلة مع توصيات عملية
+                        </div>
+                        <div class="detail-benefit">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            تحليل عائد الاستثمار لكل قناة تسويقية
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <div class="detail-visual-card">
+                        <div class="detail-visual-header">
+                            <div class="detail-visual-header-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
+                            </div>
+                            <h4>خطوات التنفيذ</h4>
+                        </div>
+                        <div class="detail-steps-list">
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">١</div>
+                                <div class="detail-step-text"><strong>إعداد أدوات التتبع</strong>تركيب أكواد التتبع وربط جميع المنصات بلوحة تحليل موحدة</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٢</div>
+                                <div class="detail-step-text"><strong>جمع البيانات وتحليلها</strong>رصد البيانات وتحليلها لاستخلاص أنماط واتجاهات</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٣</div>
+                                <div class="detail-step-text"><strong>إعداد التقارير</strong>تقديم تقارير واضحة بأرقام ورسوم بيانية سهلة الفهم</div>
+                            </div>
+                            <div class="detail-step-item">
+                                <div class="detail-step-num">٤</div>
+                                <div class="detail-step-text"><strong>التوصيات الاستراتيجية</strong>تقديم توصيات عملية لتحسين الأداء وزيادة العائد</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 5. OUR PROCESS ===== -->
+<section class="process-section section-padding" id="process">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>كيف نعمل معك</h2>
+            <p>منهجية عمل واضحة ومُجرَّبة في خمس خطوات لضمان تحقيق أفضل النتائج</p>
+        </div>
+        <div class="process-flow">
+            <div class="process-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="process-num">١</div>
+                <div class="process-icon-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+                </div>
+                <h3>فهم العمل</h3>
+                <p>نستمع لك بعناية لفهم أهدافك وتحدياتك</p>
+            </div>
+            <div class="process-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="process-num">٢</div>
+                <div class="process-icon-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                </div>
+                <h3>تحليل السوق</h3>
+                <p>ندرس السوق والمنافسين لتحديد الفرص</p>
+            </div>
+            <div class="process-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="process-num">٣</div>
+                <div class="process-icon-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <h3>بناء الاستراتيجية</h3>
+                <p>نضع خطة مخصصة تناسب أهدافك وميزانيتك</p>
+            </div>
+            <div class="process-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="process-num">٤</div>
+                <div class="process-icon-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.58-5.84a14.927 14.927 0 00-2.58 5.84"/></svg>
+                </div>
+                <h3>التنفيذ والمتابعة</h3>
+                <p>ننفّذ الخطة بدقة ونتابع الأداء يومياً</p>
+            </div>
+            <div class="process-item" data-aos="fade-up" data-aos-delay="500">
+                <div class="process-num">٥</div>
+                <div class="process-icon-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                </div>
+                <h3>التحسين المستمر</h3>
+                <p>نحسّن الأداء باستمرار لتحقيق أقصى عائد</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 6. WHY OUR SERVICES ===== -->
+<section class="why-services section-padding" id="why-services">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>لماذا خدماتنا؟</h2>
+            <p>ما يميّز خدماتنا ويجعلنا الخيار الأمثل لتحقيق أهدافك التسويقية</p>
+        </div>
+        <div class="ws-grid">
+            <div class="ws-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="ws-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281"/></svg>
+                </div>
+                <h3>استراتيجيات مخصصة</h3>
+                <p>كل خطة تسويقية نصممها مبنية خصيصاً لأهداف عملك وطبيعة جمهورك وليست حلولاً جاهزة أو قوالب معلّبة</p>
+            </div>
+            <div class="ws-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="ws-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>
+                </div>
+                <h3>شفافية كاملة</h3>
+                <p>نؤمن بالشفافية التامة في كل مراحل العمل. تحصل على رؤية واضحة لما يتم إنفاقه وما يتم تحقيقه في كل مرحلة</p>
+            </div>
+            <div class="ws-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="ws-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                </div>
+                <h3>تقارير دورية مفصّلة</h3>
+                <p>تقارير أسبوعية وشهرية مفصّلة بأرقام حقيقية ورسوم بيانية واضحة مع توصيات عملية لتحسين الأداء</p>
+            </div>
+            <div class="ws-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="ws-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                </div>
+                <h3>دعم ومتابعة مستمرة</h3>
+                <p>مدير حساب مخصص لك ومتاح للتواصل المستمر. نتابع معك كل خطوة ونستجيب لاحتياجاتك بسرعة واحترافية</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 7. CTA SECTION ===== -->
+<section class="cta-section section-padding" id="cta">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>مستعد لإطلاق حملة تسويقية تحقق نتائج حقيقية؟</h2>
+            <p>احجز استشارتك المجانية الآن ودعنا نصمّم لك خطة تسويقية مخصصة تناسب أهدافك وميزانيتك</p>
+            <a href="contact.html" class="btn btn-cta">
+                احجز استشارتك المجانية
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGrad2)"/>
+                        <path d="M12 14h6v6h-6zM22 14h6v6h-6zM12 22h6v6h-6zM22 22h6v2a4 4 0 01-4 4h-2v-6z" fill="white" opacity="0.9"/>
+                        <defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+                    </svg>
+                    بيكسل برو
+                </a>
+                <p>وكالة تسويق رقمي متكاملة نساعد الشركات والمؤسسات على النمو وتحقيق أهدافها من خلال حلول تسويقية مبتكرة ومبنية على بيانات حقيقية.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="تويتر">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" aria-label="انستغرام">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="#" aria-label="لينكد إن">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="#" aria-label="سناب شات">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.166 3c.796 0 3.495.223 4.769 3.073.426.957.322 2.591.236 3.889l-.009.138c-.009.139-.018.274-.023.392a.47.47 0 00.212.42c.15.098.324.148.5.148.193 0 .391-.06.565-.143.11-.051.209-.078.305-.078.096 0 .271.027.42.148.222.18.305.42.212.673-.134.36-.483.607-.878.751a3.645 3.645 0 01-.609.166c-.08.016-.161.037-.237.062a.515.515 0 00-.312.337c-.037.12-.027.254.028.42.348.89.907 1.674 1.612 2.269.43.363.915.648 1.437.843.17.064.337.114.51.148.301.061.425.27.444.384.032.18-.066.397-.395.534a5.72 5.72 0 01-.775.242c-.142.034-.275.067-.39.107-.167.058-.237.127-.267.17-.085.12-.087.28-.005.483l.014.031c.061.128.14.259.222.394.189.31.404.662.404 1.076 0 .068-.006.137-.018.206-.076.428-.389.73-.813.948-.393.203-.893.347-1.456.427a3.757 3.757 0 01-.489.039c-.119.007-.243.014-.369.031a2.32 2.32 0 00-.421.107c-.182.073-.36.176-.604.321-.413.245-.927.55-1.76.55-.028 0-.058 0-.087-.003a3.948 3.948 0 01-.093.003c-.834 0-1.347-.305-1.76-.55a3.466 3.466 0 00-.604-.321 2.289 2.289 0 00-.421-.107 8.079 8.079 0 00-.369-.031 3.757 3.757 0 01-.489-.039c-.563-.08-1.063-.224-1.456-.427-.424-.218-.737-.52-.813-.948a1.187 1.187 0 01-.018-.206c0-.414.215-.766.404-1.076.082-.135.161-.266.222-.394l.014-.031c.082-.203.08-.363-.005-.483-.03-.043-.1-.112-.267-.17a6.554 6.554 0 00-.39-.107 5.72 5.72 0 01-.775-.242c-.329-.137-.427-.354-.395-.534.019-.114.143-.323.444-.384.173-.034.34-.084.51-.148a4.588 4.588 0 001.437-.843c.705-.595 1.264-1.379 1.612-2.269.055-.166.065-.3.028-.42a.515.515 0 00-.312-.337c-.076-.025-.157-.046-.237-.062a3.645 3.645 0 01-.609-.166c-.395-.144-.744-.391-.878-.751-.093-.253-.01-.493.212-.673.149-.121.324-.148.42-.148.096 0 .195.027.305.078.174.082.372.143.565.143.176 0 .35-.05.5-.148a.47.47 0 00.212-.42 16.66 16.66 0 01-.023-.392l-.009-.138c-.086-1.298-.19-2.932.236-3.889C8.671 3.223 11.37 3 12.166 3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="services.html">خدماتنا</a></li>
+                    <li><a href="index.html#strategy">استراتيجيتنا</a></li>
+                    <li><a href="index.html#stats">إنجازاتنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>خدماتنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#detail-ads">الإعلانات المدفوعة</a></li>
+                    <li><a href="#detail-social">إدارة التواصل الاجتماعي</a></li>
+                    <li><a href="#detail-branding">بناء الهوية البصرية</a></li>
+                    <li><a href="#detail-content">صناعة المحتوى</a></li>
+                    <li><a href="#detail-landing">صفحات الهبوط</a></li>
+                    <li><a href="#detail-analytics">تحليل الأداء</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@pixelpro.sa">info@pixelpro.sa</a></li>
+                    <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+                    <li><a href="#">الرياض، المملكة العربية السعودية</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ٢٠٢٥ بيكسل برو — جميع الحقوق محفوظة. صُنع بإتقان لتحقيق النجاح الرقمي.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Libraries -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<script>
+// ===== PAGE LOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+    }, 500);
+});
+
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+}
+
+// ===== AOS INIT =====
+AOS.init({
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80,
+    disable: 'mobile',
+});
+
+// ===== VUE.JS — HERO TEXT ROTATOR =====
+const { createApp, ref, onMounted, onBeforeUnmount } = Vue;
+
+createApp({
+    setup() {
+        const words = [
+            'نتائج حقيقية',
+            'مبيعات أعلى',
+            'تفاعلاً مستداماً',
+            'نمواً متسارعاً',
+            'حضوراً قوياً'
+        ];
+        const currentIndex = ref(0);
+        const currentWord = ref(words[0]);
+        const rotatorClass = ref('fade-in');
+        let intervalId = null;
+
+        const rotateWord = () => {
+            rotatorClass.value = 'fade-out';
+            setTimeout(() => {
+                currentIndex.value = (currentIndex.value + 1) % words.length;
+                currentWord.value = words[currentIndex.value];
+                rotatorClass.value = 'fade-in';
+            }, 400);
+        };
+
+        onMounted(() => {
+            intervalId = setInterval(rotateWord, 3000);
+        });
+
+        onBeforeUnmount(() => {
+            if (intervalId) clearInterval(intervalId);
+        });
+
+        return { currentWord, rotatorClass };
+    }
+}).mount('#heroApp');
+
+// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = target.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

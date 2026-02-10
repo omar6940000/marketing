@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيكسل برو — حلول تسويق رقمي متكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy-900: #0a1628;
+            --navy-800: #0f1f3d;
+            --navy-700: #152a4a;
+            --navy-600: #1b3a5c;
+            --blue-500: #2563eb;
+            --blue-400: #3b82f6;
+            --blue-300: #60a5fa;
+            --blue-200: #93c5fd;
+            --accent: #06b6d4;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --text-dark: #1e293b;
+            --text-body: #334155;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            color: var(--text-body);
+            background: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== UTILITIES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--navy-800);
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            border-radius: 2px;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-weight: 400;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--navy-800);
+            border-color: var(--white);
+        }
+        .btn-cta {
+            background: var(--white);
+            color: var(--navy-800);
+            font-size: 1.1rem;
+            padding: 16px 44px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .btn svg { width: 20px; height: 20px; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        .logo svg { width: 40px; height: 40px; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blue-400);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-400)) !important;
+            color: var(--white) !important;
+            padding: 8px 24px !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { box-shadow: 0 4px 20px rgba(37,99,235,0.4); }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-toggle svg { width: 28px; height: 28px; color: var(--white); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: rgba(10, 22, 40, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .mobile-menu a:hover { color: var(--blue-400); }
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .mobile-close svg { width: 32px; height: 32px; color: var(--white); }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background: var(--navy-900);
+        }
+        .hero-swiper { width: 100%; height: 100vh; }
+        .hero-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg-gradient {
+            position: absolute;
+            inset: 0;
+        }
+        .slide-1 .hero-bg-gradient {
+            background: linear-gradient(135deg, #0a1628 0%, #0f2847 40%, #152a4a 70%, #0a1628 100%);
+        }
+        .slide-2 .hero-bg-gradient {
+            background: linear-gradient(135deg, #0a1628 0%, #1a1a4a 40%, #0f1f3d 70%, #0a1628 100%);
+        }
+        .slide-3 .hero-bg-gradient {
+            background: linear-gradient(135deg, #0a1628 0%, #0f3d3d 40%, #152a4a 70%, #0a1628 100%);
+        }
+
+        /* Animated shapes for hero */
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+        }
+        .hero-shape-1 {
+            width: 500px; height: 500px;
+            background: var(--blue-400);
+            top: -100px; left: -100px;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+        .hero-shape-2 {
+            width: 350px; height: 350px;
+            background: var(--accent);
+            bottom: -50px; right: -50px;
+            animation: floatShape 15s ease-in-out infinite reverse;
+        }
+        .hero-shape-3 {
+            width: 200px; height: 200px;
+            background: var(--blue-300);
+            top: 40%; left: 60%;
+            animation: floatShape 12s ease-in-out infinite 3s;
+        }
+        /* Grid pattern overlay */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 24px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--blue-300);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: slideUp 0.6s 0.2s forwards;
+        }
+        .hero-badge svg { width: 16px; height: 16px; }
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.4;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 0.6s 0.4s forwards;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 36px;
+            line-height: 1.9;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: slideUp 0.6s 0.6s forwards;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 0.6s 0.8s forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Swiper customization */
+        .hero-swiper .swiper-pagination { bottom: 30px !important; }
+        .hero-swiper .swiper-pagination-bullet {
+            width: 12px; height: 12px;
+            background: rgba(255,255,255,0.3);
+            opacity: 1;
+            transition: var(--transition);
+        }
+        .hero-swiper .swiper-pagination-bullet-active {
+            background: var(--blue-400);
+            width: 36px;
+            border-radius: 6px;
+        }
+        .hero-swiper .swiper-button-next,
+        .hero-swiper .swiper-button-prev {
+            color: var(--white);
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        .hero-swiper .swiper-button-next:hover,
+        .hero-swiper .swiper-button-prev:hover {
+            background: rgba(37, 99, 235, 0.5);
+        }
+        .hero-swiper .swiper-button-next::after,
+        .hero-swiper .swiper-button-prev::after { font-size: 18px; }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator .mouse {
+            width: 24px; height: 38px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; height: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 2px;
+            animation: scrollWheel 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+        @keyframes scrollWheel {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== WHY US SECTION ===== */
+        .why-us { background: var(--gray-50); }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .why-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .why-card:hover::before { transform: scaleX(1); }
+        .why-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(6,182,212,0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            transition: var(--transition);
+        }
+        .why-card:hover .why-icon {
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+        }
+        .why-icon svg {
+            width: 32px; height: 32px;
+            color: var(--blue-500);
+            transition: var(--transition);
+        }
+        .why-card:hover .why-icon svg { color: var(--white); }
+        .why-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 12px;
+        }
+        .why-card p {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services { background: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+        .service-card:hover::after { opacity: 1; }
+        .service-card > * { position: relative; z-index: 1; }
+        .service-icon {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .service-icon svg { width: 28px; height: 28px; color: var(--white); }
+        .service-card:hover .service-icon {
+            background: rgba(255,255,255,0.15);
+        }
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        .service-card:hover h3 { color: var(--white); }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+        .service-card:hover p { color: rgba(255,255,255,0.7); }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            color: var(--blue-500);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .service-link svg { width: 18px; height: 18px; transition: var(--transition); }
+        .service-card:hover .service-link { color: var(--blue-300); }
+        .service-card:hover .service-link svg { transform: translateX(-4px); }
+
+        /* ===== STRATEGY SECTION ===== */
+        .strategy { background: var(--gray-50); }
+        .strategy-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+        .strategy-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            opacity: 0.2;
+        }
+        .strategy-step {
+            text-align: center;
+            position: relative;
+        }
+        .step-number {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--blue-500), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+        }
+        .step-icon {
+            width: 80px; height: 80px;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+        .strategy-step:hover .step-icon {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .step-icon svg { width: 36px; height: 36px; color: var(--blue-500); }
+        .strategy-step h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            margin-bottom: 8px;
+        }
+        .strategy-step p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(37,99,235,0.15), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(6,182,212,0.1), transparent 50%);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .stat-number span { 
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-suffix {
+            font-size: 1.5rem;
+            margin-right: 4px;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+        }
+        .stat-divider {
+            width: 40px; height: 3px;
+            background: linear-gradient(90deg, var(--blue-500), var(--accent));
+            margin: 12px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: var(--white); }
+        .testimonial-swiper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 60px !important;
+        }
+        .testimonial-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        .testimonial-quote {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            opacity: 0.08;
+        }
+        .testimonial-quote svg { width: 60px; height: 60px; color: var(--blue-500); }
+        .testimonial-card .stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+        .stars svg { width: 20px; height: 20px; color: #f59e0b; }
+        .testimonial-card blockquote {
+            font-size: 1.1rem;
+            color: var(--text-body);
+            line-height: 2;
+            margin-bottom: 24px;
+            font-style: normal;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--navy-800);
+            font-size: 1rem;
+        }
+        .testimonial-role {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        .testimonial-swiper .swiper-pagination-bullet {
+            background: var(--gray-300);
+            opacity: 1;
+        }
+        .testimonial-swiper .swiper-pagination-bullet-active {
+            background: var(--blue-500);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 50%, var(--navy-900) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(37,99,235,0.2), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(6,182,212,0.15), transparent 50%);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        .cta-content h2 {
+            font-size: clamp(1.75rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .cta-content p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy-900);
+            color: rgba(255,255,255,0.7);
+            padding-top: 60px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-about .logo { margin-bottom: 16px; }
+        .footer-about p {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.5);
+        }
+        .footer h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--blue-400); padding-right: 6px; }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--blue-500);
+            border-color: var(--blue-500);
+            transform: translateY(-3px);
+        }
+        .social-links svg { width: 20px; height: 20px; color: rgba(255,255,255,0.7); }
+        .social-links a:hover svg { color: var(--white); }
+        .footer-bottom {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .section-padding { padding: 70px 0; }
+            .hero-swiper .swiper-button-next,
+            .hero-swiper .swiper-button-prev { display: none; }
+            .strategy-timeline::before { display: none; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .footer-about .logo { justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 1.6rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; max-width: 280px; }
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--navy-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-spinner {
+            width: 48px; height: 48px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--blue-400);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            <svg viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="url(#logoGrad)"/>
+                <path d="M12 14h6v6h-6zM22 14h6v6h-6zM12 22h6v6h-6zM22 22h6v2a4 4 0 01-4 4h-2v-6z" fill="white" opacity="0.9"/>
+                <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+            </svg>
+            بيكسل برو
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="services.html">خدماتنا</a></li>
+            <li><a href="why-us.html">لماذا نحن؟</a></li>
+            <li><a href="pricing.html">الباقات</a></li>
+            <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="toggleMobile()">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMobile()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html" onclick="toggleMobile()">الرئيسية</a>
+    <a href="about.html" onclick="toggleMobile()">من نحن</a>
+    <a href="services.html" onclick="toggleMobile()">خدماتنا</a>
+    <a href="why-us.html" onclick="toggleMobile()">لماذا نحن؟</a>
+    <a href="pricing.html" onclick="toggleMobile()">الباقات</a>
+    <a href="contact.html" onclick="toggleMobile()">تواصل معنا</a>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section" id="hero">
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide hero-slide slide-1">
+                <div class="hero-bg">
+                    <div class="hero-bg-gradient"></div>
+                    <div class="hero-grid"></div>
+                    <div class="hero-shapes">
+                        <div class="hero-shape hero-shape-1"></div>
+                        <div class="hero-shape hero-shape-2"></div>
+                        <div class="hero-shape hero-shape-3"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        وكالة تسويق رقمي متكاملة
+                    </div>
+                    <h1>نساعدك في <span>زيادة مبيعاتك</span> من خلال إعلانات مدفوعة ذكية</h1>
+                    <p>نصمّم حملات إعلانية قائمة على بيانات حقيقية ونتائج قابلة للقياس، لتحقيق أعلى عائد على استثمارك التسويقي</p>
+                    <div class="hero-buttons">
+                        <a href="#cta" class="btn btn-primary">
+                            ابدأ الآن
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#services" class="btn btn-outline">استكشف خدماتنا</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide hero-slide slide-2">
+                <div class="hero-bg">
+                    <div class="hero-bg-gradient"></div>
+                    <div class="hero-grid"></div>
+                    <div class="hero-shapes">
+                        <div class="hero-shape hero-shape-1"></div>
+                        <div class="hero-shape hero-shape-2"></div>
+                        <div class="hero-shape hero-shape-3"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        نتائج حقيقية وملموسة
+                    </div>
+                    <h1>حملات إعلانية مبنية على <span>تحليل حقيقي</span> ونتائج واضحة</h1>
+                    <p>نعتمد على التحليل العميق للسوق والجمهور المستهدف لضمان وصول رسالتك للعملاء المناسبين في الوقت المناسب</p>
+                    <div class="hero-buttons">
+                        <a href="#cta" class="btn btn-primary">
+                            احجز استشارة مجانية
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#stats" class="btn btn-outline">شاهد إنجازاتنا</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="swiper-slide hero-slide slide-3">
+                <div class="hero-bg">
+                    <div class="hero-bg-gradient"></div>
+                    <div class="hero-grid"></div>
+                    <div class="hero-shapes">
+                        <div class="hero-shape hero-shape-1"></div>
+                        <div class="hero-shape hero-shape-2"></div>
+                        <div class="hero-shape hero-shape-3"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        تفاعل حقيقي ومستدام
+                    </div>
+                    <h1>إدارة وسائل التواصل بطريقة <span>تصنع تفاعلاً</span> حقيقياً</h1>
+                    <p>نبني لعلامتك التجارية حضوراً قوياً على وسائل التواصل الاجتماعي من خلال محتوى إبداعي واستراتيجيات تفاعل مدروسة</p>
+                    <div class="hero-buttons">
+                        <a href="#cta" class="btn btn-primary">
+                            تواصل معنا
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#why-us" class="btn btn-outline">لماذا بيكسل برو؟</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+    </div>
+</section>
+
+<!-- ===== WHY US SECTION ===== -->
+<section class="why-us section-padding" id="why-us">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>لماذا تختارنا؟</h2>
+            <p>نتميز بأسلوب عمل احترافي يركّز على تحقيق نتائج ملموسة وقابلة للقياس لعملائنا</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="why-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+                </div>
+                <h3>نتائج مبنية على بيانات</h3>
+                <p>نعتمد على التحليلات والبيانات الحقيقية في كل قراراتنا التسويقية لضمان أفضل النتائج</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="why-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+                </div>
+                <h3>فريق خبراء متخصص</h3>
+                <p>يضم فريقنا متخصصين في التسويق الرقمي والتصميم والمحتوى بخبرة تتجاوز عشر سنوات</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="why-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.58-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+                </div>
+                <h3>شفافية كاملة</h3>
+                <p>تقارير دورية مفصّلة تتيح لك متابعة أداء حملاتك أولاً بأول مع شفافية تامة في كل مرحلة</p>
+            </div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="why-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <h3>حماية علامتك التجارية</h3>
+                <p>نحرص على بناء صورة قوية ومتسقة لعلامتك التجارية عبر جميع المنصات والقنوات الرقمية</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES SECTION ===== -->
+<section class="services section-padding" id="services">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>خدماتنا المتكاملة</h2>
+            <p>نقدّم باقة شاملة من الخدمات التسويقية المصممة خصيصاً لتنمية أعمالك وتحقيق أهدافك</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38a1.125 1.125 0 01-1.518-.407L7.4 18.18m2.94-2.34A9.769 9.769 0 0112 15.75c1.887 0 3.668.397 5.29 1.107l.663.383c.524.301.71.96.463 1.511l-.39.695a1.125 1.125 0 01-1.518.407l-.657-.38c-.198-.114-.428-.174-.663-.174H12m-1.66-5.91A9.716 9.716 0 0112 9c1.44 0 2.81.31 4.04.87M12 5.432V3m0 2.432a9.716 9.716 0 014.04.87l1.618-1.618M12 5.432a9.716 9.716 0 00-4.04.87L6.342 4.684"/></svg>
+                </div>
+                <h3>إدارة الإعلانات المدفوعة</h3>
+                <p>نُدير حملاتك الإعلانية على جوجل وفيسبوك وانستغرام وسناب شات بأعلى كفاءة وأقل تكلفة</p>
+                <a href="#" class="service-link">
+                    اعرف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+                </div>
+                <h3>إدارة وسائل التواصل</h3>
+                <p>نبني حضوراً رقمياً قوياً لعلامتك على جميع منصات التواصل الاجتماعي بمحتوى إبداعي وتفاعل مستمر</p>
+                <a href="#" class="service-link">
+                    اعرف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+                </div>
+                <h3>بناء الهوية البصرية</h3>
+                <p>نصمّم هوية بصرية متكاملة تعكس قيم علامتك التجارية وتميّزها عن المنافسين بأسلوب عصري ومتناسق</p>
+                <a href="#" class="service-link">
+                    اعرف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                </div>
+                <h3>صناعة المحتوى الإبداعي</h3>
+                <p>نكتب ونصمّم محتوى جذاب ومؤثر يلفت الانتباه ويبني علاقة قوية مع جمهورك المستهدف</p>
+                <a href="#" class="service-link">
+                    اعرف المزيد
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7m10 0v10"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STRATEGY SECTION ===== -->
+<section class="strategy section-padding" id="strategy">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>استراتيجيتنا في العمل</h2>
+            <p>نتّبع منهجية واضحة ومُجرَّبة لضمان تحقيق أفضل النتائج في كل مشروع</p>
+        </div>
+        <div class="strategy-timeline">
+            <div class="strategy-step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-number">١</div>
+                <div class="step-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                </div>
+                <h3>تحليل السوق</h3>
+                <p>ندرس السوق والمنافسين بعمق لفهم الفرص والتحديات المتاحة</p>
+            </div>
+            <div class="strategy-step" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-number">٢</div>
+                <div class="step-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+                </div>
+                <h3>تحديد الجمهور</h3>
+                <p>نحدد الجمهور المثالي ونبني شخصيات المشترين بدقة عالية</p>
+            </div>
+            <div class="strategy-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-number">٣</div>
+                <div class="step-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.58-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+                </div>
+                <h3>إطلاق الحملات</h3>
+                <p>ننفّذ الحملات بدقة عبر القنوات الأنسب لتحقيق أقصى تأثير</p>
+            </div>
+            <div class="strategy-step" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-number">٤</div>
+                <div class="step-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
+                </div>
+                <h3>المراقبة والتحسين</h3>
+                <p>نراقب الأداء باستمرار ونحسّن الحملات لتحقيق أفضل عائد ممكن</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS SECTION (Vue.js) ===== -->
+<section class="stats-section section-padding" id="stats">
+    <div class="container" id="statsApp">
+        <div class="section-header" data-aos="fade-up">
+            <h2 style="color: var(--white);">أرقام تتحدث عنّا</h2>
+            <p>إنجازاتنا ونتائجنا هي أفضل دليل على جودة عملنا وخبرتنا في السوق</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-number"><span>+{{ animatedCampaigns }}</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-label">حملة إعلانية ناجحة</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-number"><span>{{ animatedGrowth }}%</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-label">متوسط نسبة النمو</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-number"><span>+{{ animatedClients }}</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-label">عميل يثق بنا</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-number"><span>{{ animatedSatisfaction }}%</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-label">نسبة رضا العملاء</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS SECTION ===== -->
+<section class="testimonials section-padding" id="testimonials">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>ماذا يقول عملاؤنا</h2>
+            <p>آراء حقيقية من عملاء وثقوا بنا وحققنا لهم نتائج استثنائية</p>
+        </div>
+        <div class="swiper testimonial-swiper" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        </div>
+                        <div class="stars">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <blockquote>تعاوننا مع بيكسل برو كان نقطة تحوّل حقيقية في مسار شركتنا. ارتفعت مبيعاتنا بنسبة ٢٠٠٪ خلال ثلاثة أشهر فقط. فريق احترافي يفهم السوق تماماً.</blockquote>
+                        <div class="testimonial-author">أحمد المنصوري</div>
+                        <div class="testimonial-role">المدير التنفيذي — شركة الابتكار الرقمي</div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        </div>
+                        <div class="stars">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <blockquote>ما يميز بيكسل برو هو التزامهم بالنتائج وليس الوعود. كل تقرير يأتي بأرقام حقيقية ونتائج ملموسة. أنصح بهم بشدة لأي صاحب عمل يريد نتائج حقيقية.</blockquote>
+                        <div class="testimonial-author">سارة الحربي</div>
+                        <div class="testimonial-role">مؤسسة — متجر أزياء إلكتروني</div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        </div>
+                        <div class="stars">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <blockquote>خلال ستة أشهر من التعاون مع بيكسل برو تضاعف عدد عملائنا وزادت نسبة التفاعل على منصاتنا بشكل غير مسبوق. فريق محترف ويستحق الثقة.</blockquote>
+                        <div class="testimonial-author">خالد العتيبي</div>
+                        <div class="testimonial-role">مدير التسويق — مجموعة الخليج التجارية</div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section section-padding" id="cta">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>مستعد لنقل عملك إلى المستوى التالي؟</h2>
+            <p>احجز استشارة مجانية الآن ودعنا نضع خطة تسويقية مخصصة لتحقيق أهداف عملك</p>
+            <a href="contact.html" class="btn btn-cta">
+                احجز استشارتك المجانية
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGrad2)"/>
+                        <path d="M12 14h6v6h-6zM22 14h6v6h-6zM12 22h6v6h-6zM22 22h6v2a4 4 0 01-4 4h-2v-6z" fill="white" opacity="0.9"/>
+                        <defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+                    </svg>
+                    بيكسل برو
+                </a>
+                <p>وكالة تسويق رقمي متكاملة نساعد الشركات والمؤسسات على النمو وتحقيق أهدافها من خلال حلول تسويقية مبتكرة ومبنية على بيانات حقيقية.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="تويتر">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" aria-label="انستغرام">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="#" aria-label="لينكد إن">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="#" aria-label="سناب شات">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.166 3c.796 0 3.495.223 4.769 3.073.426.957.322 2.591.236 3.889l-.009.138c-.009.139-.018.274-.023.392a.47.47 0 00.212.42c.15.098.324.148.5.148.193 0 .391-.06.565-.143.11-.051.209-.078.305-.078.096 0 .271.027.42.148.222.18.305.42.212.673-.134.36-.483.607-.878.751a3.645 3.645 0 01-.609.166c-.08.016-.161.037-.237.062a.515.515 0 00-.312.337c-.037.12-.027.254.028.42.348.89.907 1.674 1.612 2.269.43.363.915.648 1.437.843.17.064.337.114.51.148.301.061.425.27.444.384.032.18-.066.397-.395.534a5.72 5.72 0 01-.775.242c-.142.034-.275.067-.39.107-.167.058-.237.127-.267.17-.085.12-.087.28-.005.483l.014.031c.061.128.14.259.222.394.189.31.404.662.404 1.076 0 .068-.006.137-.018.206-.076.428-.389.73-.813.948-.393.203-.893.347-1.456.427a3.757 3.757 0 01-.489.039c-.119.007-.243.014-.369.031a2.32 2.32 0 00-.421.107c-.182.073-.36.176-.604.321-.413.245-.927.55-1.76.55-.028 0-.058 0-.087-.003a3.948 3.948 0 01-.093.003c-.834 0-1.347-.305-1.76-.55a3.466 3.466 0 00-.604-.321 2.289 2.289 0 00-.421-.107 8.079 8.079 0 00-.369-.031 3.757 3.757 0 01-.489-.039c-.563-.08-1.063-.224-1.456-.427-.424-.218-.737-.52-.813-.948a1.187 1.187 0 01-.018-.206c0-.414.215-.766.404-1.076.082-.135.161-.266.222-.394l.014-.031c.082-.203.08-.363-.005-.483-.03-.043-.1-.112-.267-.17a6.554 6.554 0 00-.39-.107 5.72 5.72 0 01-.775-.242c-.329-.137-.427-.354-.395-.534.019-.114.143-.323.444-.384.173-.034.34-.084.51-.148a4.588 4.588 0 001.437-.843c.705-.595 1.264-1.379 1.612-2.269.055-.166.065-.3.028-.42a.515.515 0 00-.312-.337c-.076-.025-.157-.046-.237-.062a3.645 3.645 0 01-.609-.166c-.395-.144-.744-.391-.878-.751-.093-.253-.01-.493.212-.673.149-.121.324-.148.42-.148.096 0 .195.027.305.078.174.082.372.143.565.143.176 0 .35-.05.5-.148a.47.47 0 00.212-.42 16.66 16.66 0 01-.023-.392l-.009-.138c-.086-1.298-.19-2.932.236-3.889C8.671 3.223 11.37 3 12.166 3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="services.html">خدماتنا</a></li>
+                    <li><a href="#strategy">استراتيجيتنا</a></li>
+                    <li><a href="#stats">إنجازاتنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>خدماتنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الإعلانات المدفوعة</a></li>
+                    <li><a href="#">إدارة التواصل الاجتماعي</a></li>
+                    <li><a href="#">بناء الهوية البصرية</a></li>
+                    <li><a href="#">صناعة المحتوى</a></li>
+                    <li><a href="#">تحسين محركات البحث</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@pixelpro.sa">info@pixelpro.sa</a></li>
+                    <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+                    <li><a href="#">الرياض، المملكة العربية السعودية</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ٢٠٢٥ بيكسل برو — جميع الحقوق محفوظة. صُنع بإتقان لتحقيق النجاح الرقمي.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<script>
+// ===== PAGE LOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+    }, 600);
+});
+
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    lastScroll = currentScroll;
+});
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+}
+
+// ===== HERO SWIPER =====
+const heroSwiper = new Swiper('.hero-swiper', {
+    loop: true,
+    autoplay: {
+        delay: 5500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+    },
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    speed: 800,
+    pagination: {
+        el: '.hero-swiper .swiper-pagination',
+        clickable: true,
+    },
+    navigation: {
+        nextEl: '.hero-swiper .swiper-button-next',
+        prevEl: '.hero-swiper .swiper-button-prev',
+    },
+    on: {
+        slideChangeTransitionStart: function() {
+            const activeSlide = this.slides[this.activeIndex];
+            const elements = activeSlide.querySelectorAll('.hero-badge, h1, p, .hero-buttons');
+            elements.forEach((el, i) => {
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = `slideUp 0.6s ${0.2 + i * 0.2}s forwards`;
+                el.style.opacity = '0';
+            });
+        }
+    }
+});
+
+// ===== TESTIMONIALS SWIPER =====
+const testimonialSwiper = new Swiper('.testimonial-swiper', {
+    loop: true,
+    autoplay: {
+        delay: 6000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+    },
+    speed: 600,
+    spaceBetween: 30,
+    pagination: {
+        el: '.testimonial-swiper .swiper-pagination',
+        clickable: true,
+    },
+});
+
+// ===== AOS INIT =====
+AOS.init({
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80,
+    disable: 'mobile',
+});
+
+// ===== VUE.JS — ANIMATED COUNTERS =====
+const { createApp, ref, onMounted } = Vue;
+
+createApp({
+    setup() {
+        const animatedCampaigns = ref(0);
+        const animatedGrowth = ref(0);
+        const animatedClients = ref(0);
+        const animatedSatisfaction = ref(0);
+
+        const targetCampaigns = 850;
+        const targetGrowth = 340;
+        const targetClients = 200;
+        const targetSatisfaction = 98;
+
+        const animateCounter = (refVal, target, duration = 2000) => {
+            const start = 0;
+            const startTime = performance.now();
+            const step = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // easeOutExpo
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                refVal.value = Math.floor(eased * target);
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            };
+            requestAnimationFrame(step);
+        };
+
+        let hasAnimated = false;
+
+        onMounted(() => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasAnimated) {
+                        hasAnimated = true;
+                        animateCounter(animatedCampaigns, targetCampaigns, 2200);
+                        animateCounter(animatedGrowth, targetGrowth, 2000);
+                        animateCounter(animatedClients, targetClients, 1800);
+                        animateCounter(animatedSatisfaction, targetSatisfaction, 2400);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            observer.observe(document.getElementById('stats'));
+        });
+
+        return {
+            animatedCampaigns,
+            animatedGrowth,
+            animatedClients,
+            animatedSatisfaction,
+        };
+    }
+}).mount('#statsApp');
+
+// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = target.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
